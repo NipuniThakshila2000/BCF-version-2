@@ -26,6 +26,8 @@ h2{font-size:clamp(2.5rem,4vw,4.2rem)}
 h3{font-size:1.35rem}
 h1 em,h2 em{font-style:normal;color:#087e74}
 p{color:var(--muted)}
+/* Large heading glyphs extend below their line box; give following copy a clear gap. */
+h1+p,h2+p{margin-top:clamp(22px,2vw,30px)}
 .site-shell{width:100%;overflow:visible}
 .container{width:min(calc(100% - 48px),1180px);margin-inline:auto}
 .section-pad{padding:96px 0}
@@ -142,9 +144,9 @@ p{color:var(--muted)}
 .project-feature:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#003b39eb,#003b3991 55%,#003b3926)}
 .project-feature-content{position:relative;z-index:2;padding-top:78px;padding-bottom:76px}
 .project-feature .eyebrow{color:#d9eee8}
-.project-feature h2{max-width:650px;margin:14px 0 17px;color:#fff;font-size:clamp(2.9rem,4.5vw,4.8rem)}
+.project-feature h2{max-width:650px;margin:14px 0 36px;color:#fff;font-size:clamp(2.9rem,4.5vw,4.8rem);line-height:1.12}
 .project-feature h2 em{color:#ffe27a}
-.project-feature p{max-width:520px;margin-bottom:23px;color:#e1eeea;font-size:15px}
+.project-feature p{max-width:520px;margin-bottom:25px;color:#e1eeea;font-size:15px;line-height:1.65}
 .cta-band{position:relative;overflow:hidden;padding:100px 0;background:radial-gradient(circle at 89% 20%,#fff4b5 0,#fff4b500 30%),var(--yellow)}
 .cta-band:before{content:'';position:absolute;right:-110px;top:-130px;width:420px;height:420px;border:1px solid #063b3924;border-radius:50%;box-shadow:0 0 0 65px #063b3909,0 0 0 130px #063b3906;pointer-events:none}
 .cta-inner{position:relative;display:grid;grid-template-columns:1.1fr .75fr;gap:14px 60px;align-items:end}
