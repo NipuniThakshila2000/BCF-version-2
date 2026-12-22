@@ -6,7 +6,20 @@ if(form){let prepared='';form.addEventListener('submit',event=>{event.preventDef
 
 // Scroll motion is progressive enhancement: content remains visible without JS.
 const header=document.querySelector('.header');
-if(header){let queued=false;const updateHeader=()=>{header.classList.toggle('is-scrolled',window.scrollY>12);queued=false};updateHeader();window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateHeader)}},{passive:true})}
+if(header){
+  let queued=false;
+  const updateHeader=()=>{
+    header.classList.toggle('is-scrolled',window.scrollY>12);
+    const scrollable=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    header.style.setProperty('--page-progress',String(Math.max(0,Math.min(1,window.scrollY/scrollable))));
+    queued=false;
+  };
+  const queueHeader=()=>{if(!queued){queued=true;requestAnimationFrame(updateHeader)}};
+  updateHeader();
+  window.addEventListener('scroll',queueHeader,{passive:true});
+  window.addEventListener('resize',queueHeader,{passive:true});
+  window.addEventListener('load',queueHeader,{once:true});
+}
 const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window&&!motionQuery.matches){
   const revealGroups=[
@@ -35,6 +48,9 @@ if('IntersectionObserver' in window&&!motionQuery.matches){
   },{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
   for(const element of elements){
     element.classList.add('reveal');
+    if(element.matches('article,.product-card,.hero-rail a'))element.classList.add('reveal-card');
+    if(element.matches('.feature-image,.product-detail-visual,.tech-system-figure,.project-proposal-facts'))element.classList.add('reveal-image');
+    if(element.matches('h1,h2,h3'))element.classList.add('reveal-title');
     const siblings=[...element.parentElement.children].filter(child=>elements.includes(child));
     element.style.setProperty('--reveal-delay',`${Math.min(siblings.indexOf(element),3)*85}ms`);
     observer.observe(element);
