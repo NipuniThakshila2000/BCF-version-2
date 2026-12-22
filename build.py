@@ -51,6 +51,9 @@ def shell(title, description, body, route=''):
     for route_name in ('about', 'technology', 'products', 'projects', 'partnerships', 'contact', 'privacy'):
         html = html.replace(f'href="{prefix}{route_name}/#', f'href="{prefix}{route_name}/index.html#')
         html = html.replace(f'href="{prefix}{route_name}/"', f'href="{prefix}{route_name}/index.html"')
+    # Keep arrows in mobile-only and form buttons consistent with shared CTAs.
+    html = html.replace('Let’s talk ↗</a>', 'Let’s talk <span aria-hidden="true">↗</span></a>')
+    html = html.replace('Prepare enquiry email ↗</button>', 'Prepare enquiry email <span aria-hidden="true">↗</span></button>')
     out = ROOT / route / 'index.html' if route else ROOT / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding='utf-8')
@@ -92,7 +95,7 @@ privacy = f'''<section class="simple-hero"><div class="container">{kicker('Priva
 shell('Privacy notice','Learn how the BCF LANKA website enquiry form handles information.',privacy,'privacy/')
 
 not_found = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | BCF LANKA</title><link rel="stylesheet" href="/styles.css"></head><body><main class="simple-hero"><div class="container"><span class="eyebrow">404 / PAGE NOT FOUND</span><h1>Lost your way?<br><em>Let’s start again.</em></h1><p>The page you requested could not be found.</p><a class="button button-lime" href="/">Return home ↗</a></div></main></body></html>'''
-(ROOT / '404.html').write_text(not_found.replace('href="/styles.css"', 'href="/unified.css"'), encoding='utf-8')
+(ROOT / '404.html').write_text(not_found.replace('href="/styles.css"', 'href="/unified.css"').replace('Return home ↗</a>', 'Return home <span aria-hidden="true">↗</span></a>'), encoding='utf-8')
 print('Built 8 pages and copied', len(ASSETS), 'assets')
 
 # Keep the fuller public reference-site content in every regenerated page.
