@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/impact"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/impact/"
+  to = "/about/"
+  status = 301
