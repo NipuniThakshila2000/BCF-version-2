@@ -1,5 +1,6 @@
 from pathlib import Path
 from html import escape
+import re
 import shutil
 
 ROOT = Path(__file__).parent
@@ -54,6 +55,8 @@ def shell(title, description, body, route=''):
     # Keep arrows in mobile-only and form buttons consistent with shared CTAs.
     html = html.replace('Let’s talk ↗</a>', 'Let’s talk <span aria-hidden="true">↗</span></a>')
     html = html.replace('Prepare enquiry email ↗</button>', 'Prepare enquiry email <span aria-hidden="true">↗</span></button>')
+    html = re.sub(r' ↗(?=</a>)', ' <span class="link-arrow" aria-hidden="true"></span>', html)
+    html = html.replace('Explore product ↗</span>', 'Explore product <span class="link-arrow" aria-hidden="true"></span></span>')
     out = ROOT / route / 'index.html' if route else ROOT / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(html, encoding='utf-8')

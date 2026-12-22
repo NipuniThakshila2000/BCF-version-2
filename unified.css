@@ -327,13 +327,14 @@ h1+p,h2+p{margin-top:clamp(22px,2vw,30px)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.header::after{display:none}.js-motion .reveal{opacity:1!important;translate:none!important}.js-motion .reveal.reveal-card,.js-motion .reveal.reveal-image{scale:1!important;clip-path:none!important}}
 
 /* One arrow shape for desktop and mobile calls to action. */
-.hero-link span,.nav .mobile-contact span{
-  display:inline-block;flex:none;width:16px;height:16px;background:currentColor;font-size:0;line-height:0;
+.hero-link span,.nav .mobile-contact span,.link-arrow{
+  display:inline-block;flex:none;width:16px;height:16px;vertical-align:-2px;background:currentColor;font-size:0;line-height:0;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.hero-rail b{font-size:0}
+.hero-rail b{width:16px;height:16px;right:24px;border-radius:0;background:transparent;font-size:0}
 .hero-rail b::after{content:'';display:block;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 11.5 11.5 4.5M5.75 4.5h5.75v5.75' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.product-card>span{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:640px){
   .hero-actions{width:min(100%,360px);align-items:stretch;gap:10px}
   .hero-actions .button{width:100%;min-height:54px;justify-content:space-between;padding:15px 19px;border-radius:14px;font-size:13px;box-shadow:0 10px 24px #0d534324}
