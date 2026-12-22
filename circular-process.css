@@ -8,7 +8,7 @@
 .process-intro .eyebrow{display:block;text-align:center;margin:0 0 10px;color:#536b65;font-size:10px;letter-spacing:1.7px;font-weight:600}
 .circular-process>.process-intro h2{max-width:850px;margin:0 auto 12px;line-height:1.12;color:#092c2a}
 .process-subtitle{margin:0;color:#687587;font-size:15px;line-height:1.65}
-.process-orbit{position:relative;aspect-ratio:1;max-width:600px;width:min(100%,600px);margin:0 auto;isolation:isolate;touch-action:none;overflow:visible;grid-column:1;justify-self:center}
+.process-orbit{position:relative;aspect-ratio:1;max-width:600px;width:min(100%,600px);margin:0 auto;isolation:isolate;touch-action:pan-y;overflow:visible;grid-column:1;justify-self:center}
 .process-orbit>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px #123c3010)}
 .process-segment rect{fill:#e7edeb;stroke:rgba(255,255,255,.62);stroke-width:.7;transition:fill .28s cubic-bezier(.22,.61,.36,1)}
 .process-viewer{position:absolute;left:50%;top:50%;width:68%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 11px 30px #092c2a10;border:1px solid #dfe8e1}
@@ -47,7 +47,8 @@
 .process-video-mode .process-intro::after{content:'DRAG TO EXPLORE';display:block;font-size:9px;letter-spacing:2px;color:#008e92;margin-top:24px}
 .process-video-mode .process-orbit{grid-column:2;grid-row:2;width:100%}
 .process-video-mode .process-viewer{width:73%;border:4px solid white;box-shadow:0 0 0 1px #dbe7e2,0 10px 24px #003f341a;background:#edf4f1}
-.process-viewer video{width:100%;height:100%;object-fit:cover;display:block}
+.process-viewer video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;visibility:hidden;pointer-events:none}
+.process-viewer video.is-ready{opacity:1;visibility:visible}
 .process-video-mode .process-text-stack{grid-column:2;grid-row:3;min-height:100px;margin-top:0}
 .process-video-mode .process-copy .stage-number::before{content:'STAGE '}
 .process-video-mode .process-copy h3{font-size:24px}

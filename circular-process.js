@@ -57,8 +57,8 @@
    });
    if(this.videoSource){
     this.root.classList.add('process-video-mode');
-    this.video=document.createElement('video');this.video.src=this.videoSource;this.video.muted=true;this.video.playsInline=true;this.video.preload='auto';this.video.poster=this.stages[0].images[0];
-    this.viewer.replaceChildren(this.video);
+    this.video=document.createElement('video');this.video.src=this.videoSource;this.video.muted=true;this.video.playsInline=true;this.video.preload='metadata';this.video.poster=this.stages[0].images[0];
+    this.viewer.append(this.video);
     this.timeline=document.createElement('p');this.timeline.className='process-time';this.root.append(this.timeline);
     this.chapters=document.createElement('div');this.chapters.className='process-chapters';
     this.stages.forEach((stage,index)=>{const button=document.createElement('button');button.type='button';button.textContent=stage.heading;button.addEventListener('click',()=>this.snap(index));this.chapters.append(button);});
@@ -70,19 +70,19 @@
    this.orbit.append(this.viewer);
    this.marker=document.createElement('button'); this.marker.type='button'; this.marker.className='process-marker';
    this.marker.setAttribute('role','slider'); this.marker.setAttribute('aria-label','Process stage');
-   this.marker.setAttribute('aria-valuemin','1'); this.marker.setAttribute('aria-valuemax',String(this.stages.length)); this.marker.disabled=true;
+   this.marker.setAttribute('aria-valuemin','1'); this.marker.setAttribute('aria-valuemax',String(this.stages.length)); this.marker.disabled=false;
    this.marker.append(svgElement('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'}));
    this.orbit.append(this.marker);
   }
   async preload(){
-   try{
-    if(this.video){await new Promise((resolve,reject)=>{this.video.addEventListener('loadedmetadata',resolve,{once:true});this.video.addEventListener('error',()=>reject(new Error('Process video could not be loaded.')),{once:true});if(this.video.readyState>=1)resolve();});this.video.pause();}
-    else await Promise.all([...this.viewer.querySelectorAll('img')].map(img=>img.decode()));
-    this.loaded=true; this.marker.disabled=false; this.root.dataset.state='ready';this.update(this.progress);
-   }catch(error){
-    this.root.dataset.state='image-unavailable';
-    this.root.dispatchEvent(new CustomEvent('processerror',{detail:error}));
+   this.loaded=true;this.root.dataset.state='ready';this.update(this.progress);
+   if(this.video){
+    const ready=()=>{this.video.pause();this.video.classList.add('is-ready');this.update(this.progress);};
+    if(this.video.readyState>=1)ready();
+    else this.video.addEventListener('loadedmetadata',ready,{once:true});
+    this.video.addEventListener('error',()=>{this.root.dataset.state='image-fallback';},{once:true});
    }
+   await Promise.allSettled([...this.viewer.querySelectorAll('img')].map(img=>img.decode()));
   }
   update(progress){
    this.progress=clamp(progress);
